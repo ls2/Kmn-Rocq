@@ -1,6 +1,6 @@
 (** * The labelled proof systems labK_X, and cut elimination
     (Section 2.2 of the paper) *)
-From Stdlib Require Import List Arith Lia Bool FinFun.
+From Stdlib Require Import List Arith Lia Bool.
 From PseudoK Require Import Syntax.
 Import ListNotations.
 
@@ -166,6 +166,12 @@ Proof.
   - rewrite H; auto; apply labels_spec; eauto 6.
 Qed.
 
+Lemma NoDup_map_inj {A B} (f : A -> B) l : (forall x y, f x = f y -> x = y) -> NoDup l -> NoDup (map f l).
+Proof.
+  intros Hf. induction 1 as [|x l Hx _ IH]; simpl; constructor; auto.
+  intros H. apply in_map_iff in H. destruct H as (y & E & Hy). apply Hf in E. now subst.
+Qed.
+
 Lemma fresh_list (L : list label) k :
   exists vs, length vs = k /\ NoDup vs /\ forall v, In v vs -> ~ In v L.
 Proof.
@@ -175,7 +181,7 @@ Proof.
   destruct HN as (N & HN).
   exists (map (fun i => repeat 0 (N + i)) (seq 0 k)). split; [|split].
   - now rewrite length_map, length_seq.
-  - apply Finite.Injective_map_NoDup; [|apply seq_NoDup].
+  - apply NoDup_map_inj; [|apply seq_NoDup].
     intros i j E. apply (f_equal (@length nat)) in E. rewrite !repeat_length in E. lia.
   - intros v Hv HL. apply in_map_iff in Hv. destruct Hv as (i & <- & _).
     apply HN in HL. rewrite repeat_length in HL. lia.
