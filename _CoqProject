@@ -1,0 +1,22 @@
+-Q . PseudoK
+-arg -w -arg -register-all,-notation-for-abbreviation
+Syntax.v
+Labelled.v
+Models.v
+Trees.v
+Premises.v
+Learned.v
+Soundness.v
+Kruskal.v
+Star.v
+Search.v
+Termination.v
+Algorithm.v
+Dense.v
+Sets.v
+Zero.v
+Infinite.v
+Hilbert.v
+Main.v
+SemiSat.v
+Examples.v
