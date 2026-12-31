@@ -1,9 +1,13 @@
 # Kmn-Rocq
 
-This is a formalization in Rocq of Sections 2 to 8 of the paper "A Proof Search based Decision Procedure for 
-Pseudo-transitive and Pseudo-dense Modal Logics". All numbers of definitions, lemmas, examples, and figures, here and 
-in the comments of the code, are those of the paper. All 20 files compile. There is no `Admitted` and no `Axiom`, and 
-`Print Assumptions` says "Closed under the global context" for all theorems in the tables below.
+This is a formalization in Rocq of Sections 2 to 8 of the paper "A
+Proof Search based Decision Procedure for Pseudo-transitive and
+Pseudo-dense Modal Logics" <https://arxiv.org/pdf/2612.48662>. All
+numbers of definitions, lemmas, examples, and figures, here and in the
+comments of the code, are those of the paper. All 20 files
+compile. There is no `Admitted` and no `Axiom`, and `Print
+Assumptions` says "Closed under the global context" for all theorems
+in the tables below.
 
 ## How to compile
 
